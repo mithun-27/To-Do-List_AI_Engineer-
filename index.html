@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & GenAI Career Roadmap Tracker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Canvas for celebration particles -->
+        <canvas id="confetti-canvas"></canvas>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3z"/>
+                        <path d="M9 3a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3 3 3 0 0 0 3-3V6a3 3 0 0 0-3-3z"/>
+                        <path d="M3 18h18"/>
+                    </svg>
+                    <span>AI Career <span class="logo-accent">Roadmap</span></span>
+                </div>
+            </div>
+
+            <!-- Overall Progress Widget -->
+            <div class="progress-widget">
+                <div class="progress-ring-container">
+                    <svg class="progress-ring" width="120" height="120">
+                        <circle class="progress-ring-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent" r="50" cx="60" cy="60"/>
+                        <circle class="progress-ring-bar" stroke="url(#progress-gradient)" stroke-width="8" stroke-linecap="round" fill="transparent" r="50" cx="60" cy="60" stroke-dasharray="314.16" stroke-dashoffset="314.16"/>
+                        <!-- Define Gradient for Progress Bar -->
+                        <defs>
+                            <linearGradient id="progress-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#8b5cf6" />
+                                <stop offset="100%" stop-color="#06b6d4" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <div class="progress-text-container">
+                        <span id="overall-percentage" class="progress-percentage">0%</span>
+                        <span class="progress-label">completed</span>
+                    </div>
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-item">
+                        <span id="completed-topics-count" class="stat-value">0</span>
+                        <span class="stat-label">Phases Done</span>
+                    </div>
+                    <div class="stat-item-divider"></div>
+                    <div class="stat-item">
+                        <span id="total-subtasks-checked" class="stat-value">0/0</span>
+                        <span class="stat-label">Milestones</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Lists -->
+            <nav class="navigation-menu">
+                <div class="sidebar-actions">
+                    <button id="btn-add-phase" class="btn-add-phase">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="12" y1="5" x2="12" y2="19"></line>
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                        <span>Add Custom Phase</span>
+                    </button>
+                </div>
+
+                <div class="nav-section-title">Curriculum Phases</div>
+                <div id="phases-accordion-container" class="phases-accordion-container">
+                    <!-- Dynamic Collapsible Phase Categories -->
+                </div>
+
+                <div class="nav-section-title">Data Management</div>
+                <div class="backup-actions">
+                    <button id="btn-export-backup" class="btn-backup" title="Export Backup JSON">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                        <span>Export Backup</span>
+                    </button>
+                    <button id="btn-import-backup" class="btn-backup" title="Import Backup JSON">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        <span>Import Backup</span>
+                    </button>
+                    <input type="file" id="import-backup-input" style="display: none;" accept=".json">
+                </div>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header bar -->
+            <header class="app-header">
+                <div class="header-search">
+                    <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Search milestones, notes, files...">
+                </div>
+                <div class="header-actions">
+                    <button class="theme-toggle" id="theme-toggle-btn" title="Toggle Dark/Light Mode">
+                        <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="5"></circle>
+                            <line x1="12" y1="1" x2="12" y2="3"></line>
+                            <line x1="12" y1="21" x2="12" y2="23"></line>
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                            <line x1="1" y1="12" x2="3" y2="12"></line>
+                            <line x1="21" y1="12" x2="23" y2="12"></line>
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                        </svg>
+                    </button>
+                    <div class="user-profile">
+                        <div class="avatar">AI</div>
+                        <span class="user-name">GenAI Specialist</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content Pane -->
+            <div class="dashboard-pane" id="dashboard-pane">
+                <div class="workspace-grid">
+                    <!-- Left Workspace Column: Checklist and controls -->
+                    <section class="workspace-main">
+                        <div class="topic-header-card">
+                            <div class="topic-header-glow" id="header-glow"></div>
+                            <div class="topic-meta">
+                                <span class="badge" id="active-topic-badge">Core Phase</span>
+                                <span class="topic-completion-fraction" id="active-topic-fraction">0/0 Tasks</span>
+                            </div>
+                            <h1 id="active-topic-title" class="active-topic-title">Computer Science Fundamentals</h1>
+                            <p id="active-topic-description" class="active-topic-description">Understand basic computer architectural modules, software stacks, and systems concepts.</p>
+                            <div class="topic-progress-bar-container">
+                                <div class="topic-progress-bar-fill" id="active-topic-progress-bar" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Milestone Checklist Container -->
+                        <div class="checklist-card">
+                            <div class="checklist-header">
+                                <h2>Phase Milestones</h2>
+                                <span class="helper-text">Check off items as you learn them</span>
+                            </div>
+
+                            <ul id="subtasks-list" class="subtasks-list">
+                                <!-- Dynamic check items -->
+                            </ul>
+
+                            <!-- Add Custom Milestone Form -->
+                            <form id="add-milestone-form" class="add-milestone-form">
+                                <input type="text" id="new-milestone-input" placeholder="Add custom learning milestone..." required autocomplete="off">
+                                <button type="submit" class="btn-add-milestone">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                    <span>Add</span>
+                                </button>
+                            </form>
+                        </div>
+                    </section>
+
+                    <!-- Right Workspace Column: Study Notes & External Resources & Attachments -->
+                    <section class="workspace-sidebar">
+                        <!-- Active Recall Notes Pad -->
+                        <div class="notes-card">
+                            <div class="notes-header">
+                                <div class="notes-title-group">
+                                    <h2>Study & Revision Notes</h2>
+                                    <span class="save-indicator" id="save-indicator">Saved</span>
+                                </div>
+                                <span class="helper-text">Supports typing notes. Drag/Paste images below.</span>
+                            </div>
+                            <textarea id="notes-textarea" class="notes-textarea" placeholder="Paste command lists, write code snippets, summarize textbooks, or write review questions..."></textarea>
+                        </div>
+
+                        <!-- Attachments Card -->
+                        <div class="attachments-card">
+                            <div class="attachments-header">
+                                <h2>Image & Doc Attachments</h2>
+                                <span class="helper-text">Drag-and-drop files or paste screenshots inside the notes area.</span>
+                            </div>
+                            <div id="drop-zone" class="drop-zone">
+                                <svg class="drop-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                    <polyline points="17 8 12 3 7 8"></polyline>
+                                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                                </svg>
+                                <span>Drop pictures / documents or <span class="browse-link" id="drop-zone-browse">browse</span></span>
+                                <input type="file" id="file-upload-input" multiple style="display: none;">
+                            </div>
+                            <div id="attachments-grid" class="attachments-grid">
+                                <!-- Dynamic attachment files and images -->
+                            </div>
+                        </div>
+
+                        <!-- Study Resources -->
+                        <div class="resources-card" id="resources-card-container">
+                            <div class="resources-header">
+                                <div class="notes-title-group">
+                                    <h2>Study Links & Resources</h2>
+                                    <span class="save-indicator" id="links-save-indicator">Saved</span>
+                                </div>
+                                <span class="helper-text" id="resources-concept-subtitle">Select a milestone concept to add links</span>
+                            </div>
+                            <textarea id="resources-textarea" class="notes-textarea" style="height: 100px; font-family: var(--font-sans); font-size: 0.85rem; margin-bottom: 16px;" placeholder="Paste URLs here (one per line). Optionally add descriptions next to them, e.g.&#10;https://example.com - Useful guide"></textarea>
+                            
+                            <div class="resources-header" style="margin-bottom: 8px;">
+                                <span class="helper-text" style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">Clickable Links</span>
+                            </div>
+                            <div id="resources-list" class="resources-list">
+                                <!-- Dynamic study cards will be injected -->
+                            </div>
+                        </div>
+
+                        <!-- Daily / General Task Planner -->
+                        <div class="general-planner-card">
+                            <div class="planner-header">
+                                <h2>General Study Tasks</h2>
+                                <span id="general-planner-count" class="badge">0</span>
+                            </div>
+                            <p class="helper-text">General tasks not bound to specific phases</p>
+
+                            <ul id="general-tasks-list" class="general-tasks-list">
+                                <!-- Dynamic planner items -->
+                            </ul>
+
+                            <form id="add-general-task-form" class="add-general-task-form">
+                                <input type="text" id="new-general-task-input" placeholder="e.g., Check ArXiv papers, study math notes" required autocomplete="off">
+                                <button type="submit" class="btn-add-general">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </button>
+                            </form>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Custom Phase Creation Modal -->
+    <div id="custom-phase-modal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Custom Study Phase</h2>
+                <button id="close-phase-modal" class="btn-close-modal">&times;</button>
+            </div>
+            <form id="create-phase-form">
+                <div class="form-group">
+                    <label for="modal-phase-title">Phase Title</label>
+                    <input type="text" id="modal-phase-title" placeholder="e.g., Phase 49 — Advanced AI Agents" required autocomplete="off">
+                </div>
+
+                <div class="form-group">
+                    <label for="modal-phase-category">Category Group</label>
+                    <select id="modal-phase-category">
+                        <option value="foundations">1. Foundations & Math</option>
+                        <option value="software">2. Software & Databases</option>
+                        <option value="ml-dl">3. ML & Deep Learning Foundations</option>
+                        <option value="llms-transformers">4. Transformers & LLM Architectures</option>
+                        <option value="genai-agents">5. Generative AI & Agents Stack</option>
+                        <option value="ops-infra">6. MLOps, Containerization & Infra</option>
+                        <option value="specialized">7. Advanced Systems & Specialized Domains</option>
+                        <option value="career">8. Placement & Career Prep</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="modal-phase-description">Description</label>
+                    <textarea id="modal-phase-description" placeholder="A brief summary of what you will learn in this phase..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="modal-phase-milestones">Milestones (One per line)</label>
+                    <textarea id="modal-phase-milestones" placeholder="Milestone 1&#10;Milestone 2&#10;Milestone 3" required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit-modal">Create Phase</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Image Lightbox Modal -->
+    <div id="lightbox-modal" class="modal-overlay">
+        <div class="lightbox-content">
+            <button id="close-lightbox" class="btn-close-lightbox">&times;</button>
+            <img id="lightbox-img" src="" alt="Full-size preview">
+            <div class="lightbox-actions">
+                <span id="lightbox-filename" class="lightbox-filename">screenshot.png</span>
+                <a id="lightbox-download" href="" download="screenshot.png" class="btn-download-lightbox">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    <span>Download</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript Source -->
+    <script src="app.js"></script>
+</body>
+</html>
